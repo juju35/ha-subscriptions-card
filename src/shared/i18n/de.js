@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Test kündigen",
     add: "Hinzufügen",
     save: "Speichern",
+    add_invalid: "Name, Betrag und Datum angeben",
+    add_failed: "Konnte nicht zum Kalender hinzugefügt werden",
     close: "Abbrechen",
     f_name: "Name",
     f_amount: "Betrag",

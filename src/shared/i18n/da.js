@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Opsig prøven",
     add: "Tilføj",
     save: "Gem",
+    add_invalid: "Udfyld navn, beløb og dato",
+    add_failed: "Kunne ikke føjes til kalenderen",
     close: "Annuller",
     f_name: "Navn",
     f_amount: "Beløb",

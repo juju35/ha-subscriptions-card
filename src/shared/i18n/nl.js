@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Proef opzeggen",
     add: "Toevoegen",
     save: "Opslaan",
+    add_invalid: "Vul de naam, het bedrag en de datum in",
+    add_failed: "Kon niet aan de agenda worden toegevoegd",
     close: "Annuleren",
     f_name: "Naam",
     f_amount: "Bedrag",

@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Откажи пробния период",
     add: "Добави",
     save: "Запази",
+    add_invalid: "Попълнете името, сумата и датата",
+    add_failed: "Не може да се добави в календара",
     close: "Отказ",
     f_name: "Име",
     f_amount: "Сума",

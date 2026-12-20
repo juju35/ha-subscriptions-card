@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Atcelt izmēģinājumu",
     add: "Pievienot",
     save: "Saglabāt",
+    add_invalid: "Norādiet nosaukumu, summu un datumu",
+    add_failed: "Neizdevās pievienot kalendāram",
     close: "Atcelt",
     f_name: "Nosaukums",
     f_amount: "Summa",

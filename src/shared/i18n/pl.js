@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Anuluj okres próbny",
     add: "Dodaj",
     save: "Zapisz",
+    add_invalid: "Podaj nazwę, kwotę i datę",
+    add_failed: "Nie udało się dodać do kalendarza",
     close: "Anuluj",
     f_name: "Nazwa",
     f_amount: "Kwota",

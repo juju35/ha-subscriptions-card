@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Avsluta provet",
     add: "Lägg till",
     save: "Spara",
+    add_invalid: "Fyll i namn, belopp och datum",
+    add_failed: "Kunde inte läggas till i kalendern",
     close: "Avbryt",
     f_name: "Namn",
     f_amount: "Belopp",

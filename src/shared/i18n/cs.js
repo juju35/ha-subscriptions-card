@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Zrušit zkoušku",
     add: "Přidat",
     save: "Uložit",
+    add_invalid: "Vyplňte název, částku a datum",
+    add_failed: "Nepodařilo se přidat do kalendáře",
     close: "Zrušit",
     f_name: "Název",
     f_amount: "Částka",

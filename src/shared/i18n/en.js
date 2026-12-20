@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Cancel the trial",
     add: "Add",
     save: "Save",
+    add_invalid: "Fill in the name, the amount and the date",
+    add_failed: "Could not add it to the calendar",
     close: "Cancel",
     f_name: "Name",
     f_amount: "Amount",

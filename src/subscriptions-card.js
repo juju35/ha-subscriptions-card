@@ -155,6 +155,8 @@ class SubscriptionsCard extends RcCard {
     // Left (another dashboard view, a conditional card hidden): the add form closes, nothing saved.
     if (this._adding) {
       this._adding = false;
+      this._draft = null;
+      this._addError = null;
       this._sig = null;
     }
   }
@@ -387,6 +389,20 @@ class SubscriptionsCard extends RcCard {
     if (id?.startsWith("script.")) rcCall(this._hass, "script", "turn_on", { entity_id: id, variables: { subscription: s.name } });
   }
 
+  // The form's values, kept to draw them again.
+  _keepDraft(root) {
+    const v = Object.fromEntries(SU_FIELDS.map((f) => [f, root.querySelector(`[name="${f}"]`)?.value?.trim() || ""]));
+    this._draft = v;
+    return v;
+  }
+
+  // A save that did not go through: the form stays open with what was typed, and says why.
+  _failed(text) {
+    this._addError = text;
+    this._sig = null;
+    this._render();
+  }
+
   // The add form, at the top of the card: a recurring event on the calendar.
   _form() {
     if (!this._adding) return "";
@@ -394,29 +410,45 @@ class SubscriptionsCard extends RcCard {
     const label = (f, input) => `<label class="fl"><span>${rcEsc(this._t(`f_${f}`))}</span>${input}</label>`;
     const next = rcParts(rcDayStart(Date.now(), rcZone(this._hass), 1), rcZone(this._hass));
     const p = (n) => String(n).padStart(2, "0");
+    // What was typed stays when the card is drawn again (a state update, a failed save).
+    const d = this._draft || {};
+    const val = (f, fallback = "") => ` value="${rcEsc(d[f] ?? fallback)}"`;
     return `<div class="pop" role="dialog" aria-label="${rcEsc(this._t("add"))}">
-      ${label("name", '<input name="name" required>')}${label("amount", '<input name="amount" inputmode="decimal" required>')}
-      ${label("period", `<select name="period">${opt(Object.keys(SU_PERIODS), "p", "monthly")}</select>`)}${label("next", `<input name="next" type="date" value="${next.y}-${p(next.mo + 1)}-${p(next.d)}">`)}
-      ${label("kind", `<select name="kind">${opt(Object.keys(SU_KINDS), "k", "other")}</select>`)}
+      ${label("name", `<input name="name"${val("name")} required>`)}${label("amount", `<input name="amount" inputmode="decimal"${val("amount")} required>`)}
+      ${label("period", `<select name="period">${opt(Object.keys(SU_PERIODS), "p", d.period || "monthly")}</select>`)}${label("next", `<input name="next" type="date"${val("next", `${next.y}-${p(next.mo + 1)}-${p(next.d)}`)}>`)}
+      ${label("kind", `<select name="kind">${opt(Object.keys(SU_KINDS), "k", d.kind || "other")}</select>`)}
+      ${this._addError ? `<div class="err" role="alert">${rcEsc(this._addError)}</div>` : ""}
       <div class="acts"><button class="btn" data-save><ha-icon icon="mdi:check"></ha-icon><span>${rcEsc(this._t("save"))}</span></button><button class="btn" data-close><span>${rcEsc(this._t("close"))}</span></button></div></div>`;
   }
 
   // The form's subscription as a calendar event: "Name · 13.49" every period from its next renewal.
   async _save(root) {
-    const v = Object.fromEntries(SU_FIELDS.map((f) => [f, root.querySelector(`[name="${f}"]`)?.value?.trim() || ""]));
+    const v = this._keepDraft(root);
     const amount = suAmount(v.amount);
-    if (!v.name || amount == null || !/^\d{4}-\d{2}-\d{2}$/.test(v.next)) return;
+    if (!v.name || amount == null || !/^\d{4}-\d{2}-\d{2}$/.test(v.next)) {
+      this._failed(this._t("add_invalid"));
+      return;
+    }
     const [y, mo, d] = v.next.split("-").map(Number);
     const after = new Date(Date.UTC(y, mo - 1, d + 1)).toISOString().slice(0, 10);
     const rrule = { weekly: "FREQ=WEEKLY", monthly: "FREQ=MONTHLY", quarterly: "FREQ=MONTHLY;INTERVAL=3", yearly: "FREQ=YEARLY" }[v.period] || "FREQ=MONTHLY";
-    await Promise.resolve(
+    const error = await Promise.resolve(
       this._hass.callWS({
         type: "calendar/event/create",
         entity_id: this._config.calendar,
         event: { summary: `${v.name} · ${amount}`, dtstart: v.next, dtend: after, description: `kind: ${suKind(v.kind)}`, rrule },
       }),
-    ).catch(() => {});
+    ).then(
+      () => null,
+      (e) => e?.message || String(e || ""),
+    );
+    if (error != null) {
+      this._failed(`${this._t("add_failed")}${error ? ` (${error})` : ""}`);
+      return;
+    }
     this._adding = false;
+    this._draft = null;
+    this._addError = null;
     this._cal = null;
     this._sig = null;
     this._render();
@@ -425,7 +457,7 @@ class SubscriptionsCard extends RcCard {
   _draw(m) {
     const c = this._config;
     const status = this._status(m);
-    const parts = [m.state, m.items, m.month, m.next, m.canAdd, this._adding, this._night(), this._dark()];
+    const parts = [m.state, m.items, m.month, m.next, m.canAdd, this._adding, this._addError, this._night(), this._dark()];
     if (!this._changed(parts)) return;
     const sub = this._sub(m);
     const subHtml = c.show_subtitle !== false && sub ? `<div class="subt">${sub}</div>` : "";
@@ -459,6 +491,8 @@ class SubscriptionsCard extends RcCard {
     for (const b of root.querySelectorAll("[data-close]") || [])
       b.addEventListener("click", () => {
         this._adding = false;
+        this._draft = null;
+        this._addError = null;
         this._sig = null;
         this._render();
       });
@@ -518,6 +552,7 @@ class SubscriptionsCard extends RcCard {
     .pop { margin-top: 12px; padding: 12px; border-radius: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
            background: var(--secondary-background-color, rgba(127,127,127,.08)); }
     .pop .acts { grid-column: 1 / -1; margin-top: 4px; }
+    .pop .err { grid-column: 1 / -1; color: var(--error-color, #db4437); font-size: 13px; }
     .fl { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 11px; color: var(--secondary-text-color); }
     .fl input, .fl select { font: inherit; font-size: 13px; color: var(--primary-text-color); background: var(--card-background-color, #fff);
                              border: 1px solid color-mix(in srgb, var(--primary-text-color) 18%, transparent); border-radius: 8px; padding: 6px 8px; min-width: 0; }

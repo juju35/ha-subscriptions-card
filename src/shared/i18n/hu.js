@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Próba lemondása",
     add: "Hozzáadás",
     save: "Mentés",
+    add_invalid: "Adja meg a nevet, az összeget és a dátumot",
+    add_failed: "Nem sikerült hozzáadni a naptárhoz",
     close: "Mégse",
     f_name: "Név",
     f_amount: "Összeg",

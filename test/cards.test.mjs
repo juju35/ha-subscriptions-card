@@ -156,6 +156,24 @@ test("a calendar: fetched a year ahead, its subscriptions listed, Add creates a 
   assert.equal(card._adding, false);
 });
 
+test("Add: a refused save or a missing field keeps the form open with what was typed, and says why", async () => {
+  const hass = makeHass();
+  hass.callWS = async () => {
+    throw new Error("read-only calendar");
+  };
+  const card = await make("subscriptions-card", { calendar: "calendar.subscriptions" }, hass);
+  card._adding = true;
+  const values = { name: "Gym", amount: "29.90", period: "quarterly", next: "2027-01-05", kind: "fitness" };
+  await card._save({ querySelector: (s) => ({ value: values[s.match(/name="(\w+)"/)[1]] }) });
+  assert.equal(card._adding, true);
+  const html = card.shadowRoot.innerHTML;
+  assert.match(html, /role="alert">Could not add it to the calendar \(read-only calendar\)/);
+  assert.match(html, /name="name" value="Gym"/);
+  assert.match(html, /<option value="quarterly" selected>/);
+  await card._save({ querySelector: (s) => ({ value: { ...values, amount: "" }[s.match(/name="(\w+)"/)[1]] }) });
+  assert.match(card.shadowRoot.innerHTML, /role="alert">Fill in the name, the amount and the date/);
+});
+
 test("the add form is kept through updates, and closes when the card leaves the page", async () => {
   const hass = makeHass();
   const card = await make("subscriptions-card", { calendar: "calendar.subscriptions" }, hass);

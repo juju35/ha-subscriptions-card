@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Annulla la prova",
     add: "Aggiungi",
     save: "Salva",
+    add_invalid: "Inserisci il nome, l'importo e la data",
+    add_failed: "Impossibile aggiungerlo al calendario",
     close: "Annulla",
     f_name: "Nome",
     f_amount: "Importo",

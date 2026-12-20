@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Откажи пробни период",
     add: "Додај",
     save: "Сачувај",
+    add_invalid: "Унесите назив, износ и датум",
+    add_failed: "Није могуће додати у календар",
     close: "Откажи",
     f_name: "Назив",
     f_amount: "Износ",

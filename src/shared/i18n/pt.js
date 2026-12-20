@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Cancelar a experiência",
     add: "Adicionar",
     save: "Guardar",
+    add_invalid: "Indique o nome, o valor e a data",
+    add_failed: "Não foi possível adicionar ao calendário",
     close: "Cancelar",
     f_name: "Nome",
     f_amount: "Valor",

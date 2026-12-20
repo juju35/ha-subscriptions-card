@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Prekliči preizkus",
     add: "Dodaj",
     save: "Shrani",
+    add_invalid: "Vnesite ime, znesek in datum",
+    add_failed: "Ni bilo mogoče dodati v koledar",
     close: "Prekliči",
     f_name: "Ime",
     f_amount: "Znesek",

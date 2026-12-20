@@ -59,6 +59,8 @@ export default {
     cancel_trial: "Anulează proba",
     add: "Adaugă",
     save: "Salvează",
+    add_invalid: "Completați numele, suma și data",
+    add_failed: "Nu s-a putut adăuga în calendar",
     close: "Anulează",
     f_name: "Nume",
     f_amount: "Sumă",
