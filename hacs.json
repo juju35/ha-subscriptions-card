@@ -1,0 +1,7 @@
+{
+  "name": "Subscriptions Card",
+  "render_readme": true,
+  "content_in_root": false,
+  "filename": "ha-subscriptions-card.js",
+  "homeassistant": "2024.8.0"
+}
