@@ -1,6 +1,6 @@
 {
   "name": "ha-subscriptions-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An illustrated Lovelace card for Home Assistant subscriptions: the monthly and yearly cost, the next renewals, the trials that end and the split by kind.",
   "repository": {
     "type": "git",
