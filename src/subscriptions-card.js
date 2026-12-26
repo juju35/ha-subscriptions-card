@@ -661,8 +661,7 @@ class SubscriptionsMiniCard extends rcMini(SubscriptionsCard, "subscriptions-min
     const sub = c.show_subtitle !== false ? this._sub(m) : "";
     // `illustration: false`: the plain mini card, like the full card's plain header.
     if (c.illustration !== false) {
-      this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
-      <ha-card class="lvl-${m.state} bn${this._dark() ? " dk" : ""}">${this._banner(m, sub ? `<div class="subt">${sub}</div>` : "", status)}</ha-card>`;
+      this._fill(`lvl-${m.state} bn${this._dark() ? " dk" : ""}`, this._banner(m, sub ? `<div class="subt">${sub}</div>` : "", status));
       if (c.navigation_path) rcBindNav(this.shadowRoot.querySelector(".head"), c.navigation_path);
     } else {
       const chip = m.none ? this._t("none") : this._t("a_month", { v: this._money(m.month) });
