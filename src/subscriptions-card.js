@@ -299,8 +299,19 @@ class SubscriptionsCard extends RcCard {
       </div>`;
   }
 
-  // The status pill's place, on the banner and on the classic header (see suPlacePill).
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
   _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
+  // The status pill's place, on the banner and on the classic header (see suPlacePill).
+  _measurePill() {
     for (const row of this.shadowRoot?.querySelectorAll?.(".trow") || []) {
       const banner = row.closest(".banner");
       suPlacePill(banner || row.closest(".head"), row, banner?.querySelector(".ground"));
@@ -479,17 +490,17 @@ class SubscriptionsCard extends RcCard {
   }
 
   _bindAfter(root) {
-    for (const b of root.querySelectorAll("[data-id]") || []) b.addEventListener("click", () => rcMoreInfo(this, b.dataset.id));
-    for (const b of root.querySelectorAll("[data-cancel]") || []) b.addEventListener("click", () => this._cancel(b.dataset.cancel));
+    for (const b of root.querySelectorAll("[data-id]") || []) rcOn(b, "click", () => rcMoreInfo(this, b.dataset.id));
+    for (const b of root.querySelectorAll("[data-cancel]") || []) rcOn(b, "click", () => this._cancel(b.dataset.cancel));
     for (const b of root.querySelectorAll("[data-add]") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         this._adding = true;
         this._sig = null;
         this._render();
       });
-    for (const b of root.querySelectorAll("[data-save]") || []) b.addEventListener("click", () => this._save(root));
+    for (const b of root.querySelectorAll("[data-save]") || []) rcOn(b, "click", () => this._save(root));
     for (const b of root.querySelectorAll("[data-close]") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         this._adding = false;
         this._draft = null;
         this._addError = null;
