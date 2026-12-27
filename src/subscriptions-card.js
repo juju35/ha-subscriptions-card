@@ -490,17 +490,17 @@ class SubscriptionsCard extends RcCard {
   }
 
   _bindAfter(root) {
-    for (const b of root.querySelectorAll("[data-id]") || []) b.addEventListener("click", () => rcMoreInfo(this, b.dataset.id));
-    for (const b of root.querySelectorAll("[data-cancel]") || []) b.addEventListener("click", () => this._cancel(b.dataset.cancel));
+    for (const b of root.querySelectorAll("[data-id]") || []) rcOn(b, "click", () => rcMoreInfo(this, b.dataset.id));
+    for (const b of root.querySelectorAll("[data-cancel]") || []) rcOn(b, "click", () => this._cancel(b.dataset.cancel));
     for (const b of root.querySelectorAll("[data-add]") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         this._adding = true;
         this._sig = null;
         this._render();
       });
-    for (const b of root.querySelectorAll("[data-save]") || []) b.addEventListener("click", () => this._save(root));
+    for (const b of root.querySelectorAll("[data-save]") || []) rcOn(b, "click", () => this._save(root));
     for (const b of root.querySelectorAll("[data-close]") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         this._adding = false;
         this._draft = null;
         this._addError = null;
