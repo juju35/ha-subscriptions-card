@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-subscriptions-card/main/images/icon.svg" alt="Subscriptions Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-subscriptions-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center">
   <a href="https://www.home-assistant.io/integrations/local_calendar/"><img src="https://raw.githubusercontent.com/juju35/ha-subscriptions-card/main/images/home_assistant.png" alt="Local Calendar" height="48"></a>&nbsp;&nbsp;
   <a href="https://www.home-assistant.io/integrations/caldav/"><img src="https://raw.githubusercontent.com/juju35/ha-subscriptions-card/main/images/caldav.png" alt="CalDAV" height="48"></a>&nbsp;&nbsp;
